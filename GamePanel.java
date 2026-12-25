@@ -177,8 +177,7 @@ public class GamePanel extends JPanel {
         super.paintComponent(g);
 
         Graphics2D g2 = (Graphics2D) g;
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         Board board = game.getBoard();
         int rows = board.getRows();
@@ -188,9 +187,7 @@ public class GamePanel extends JPanel {
         g2.setColor(Color.BLACK);
         g2.setFont(new Font("Arial", Font.BOLD, 18));
 
-        String status = "Ход: "
-                + (game.getCurrentPlayer() == Board.ORANGE
-                ? "Оранжевые" : "Синие");
+        String status = "Ход: " + (game.getCurrentPlayer() == Board.ORANGE ? "Оранжевые" : "Синие");
 
         if (selected != null) {
             status += "  |  Выбрана шашка " + selected.toString();
@@ -203,15 +200,11 @@ public class GamePanel extends JPanel {
         g2.setColor(Color.DARK_GRAY);
 
         for (int c = 0; c < cols; c++) {
-            g2.drawString(String.valueOf(c + 1),
-                    PADDING + c * CELL_SIZE + CELL_SIZE / 2 - 5,
-                    PADDING - 2);
+            g2.drawString(String.valueOf(c + 1), PADDING + c * CELL_SIZE + CELL_SIZE / 2 - 5, PADDING - 2);
         }
 
         for (int r = 0; r < rows; r++) {
-            g2.drawString(String.valueOf(r + 1),
-                    10,
-                    PADDING + r * CELL_SIZE + CELL_SIZE / 2 + 5);
+            g2.drawString(String.valueOf(r + 1), 10, PADDING + r * CELL_SIZE + CELL_SIZE / 2 + 5);
         }
 
         // отрисовка клеток, шашек и выделения
@@ -221,9 +214,7 @@ public class GamePanel extends JPanel {
                 int y = PADDING + r * CELL_SIZE;
 
                 // чередование цветов клеток
-                g2.setColor(((r + c) % 2 == 0)
-                        ? new Color(0xF0, 0xE6, 0xD0)
-                        : new Color(0xC8, 0xB8, 0x9C));
+                g2.setColor(((r + c) % 2 == 0) ? new Color(0xF0, 0xE6, 0xD0) : new Color(0xC8, 0xB8, 0x9C));
 
                 g2.fillRect(x, y, CELL_SIZE, CELL_SIZE);
 
@@ -231,30 +222,23 @@ public class GamePanel extends JPanel {
                 int value = board.get(r, c);
 
                 if (value != Board.EMPTY) {
-                    g2.setColor(value == Board.ORANGE
-                            ? new Color(0xFF, 0x99, 0x00)
-                            : new Color(0x30, 0x40, 0xC0));
+                    g2.setColor(value == Board.ORANGE ? new Color(0xFF, 0x99, 0x00) : new Color(0x30, 0x40, 0xC0));
 
-                    g2.fillOval(x + 10, y + 10,
-                            CELL_SIZE - 20, CELL_SIZE - 20);
+                    g2.fillOval(x + 10, y + 10, CELL_SIZE - 20, CELL_SIZE - 20);
                 }
 
                 // выделение выбранной шашки
-                if (selected != null
-                        && selected.row == r && selected.col == c) {
+                if (selected != null && selected.row == r && selected.col == c) {
                     g2.setColor(Color.YELLOW);
                     g2.setStroke(new BasicStroke(4));
-                    g2.drawOval(x + 6, y + 6,
-                            CELL_SIZE - 12, CELL_SIZE - 12);
+                    g2.drawOval(x + 6, y + 6, CELL_SIZE - 12, CELL_SIZE - 12);
                 }
 
                 // отображение текущего положения курсора
-                if (cursor != null
-                        && cursor.row == r && cursor.col == c) {
+                if (cursor != null && cursor.row == r && cursor.col == c) {
                     g2.setColor(Color.RED);
                     g2.setStroke(new BasicStroke(3));
-                    g2.drawRect(x + 2, y + 2,
-                            CELL_SIZE - 4, CELL_SIZE - 4);
+                    g2.drawRect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4);
                 }
             }
         }
@@ -270,11 +254,6 @@ public class GamePanel extends JPanel {
             message = "Компьютер победил!";
         }
 
-        JOptionPane.showMessageDialog(
-                this,
-                message,
-                "Игра окончена",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        JOptionPane.showMessageDialog(this, message, "Игра окончена", JOptionPane.INFORMATION_MESSAGE);
     }
 }

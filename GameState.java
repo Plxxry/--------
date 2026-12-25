@@ -1,4 +1,4 @@
-
+// класс состояния игры, включая игровое поле, текущего игрока, количество ходов и победителя
 public class GameState {
 
     // основные параметры игры
@@ -107,8 +107,7 @@ public class GameState {
     }
 
     // проверка правильности направления движения
-    private boolean hasCorrectDirection(int player, int fromRow, int fromCol,
-                                        int toRow, int toCol) {
+    private boolean hasCorrectDirection(int player, int fromRow, int fromCol, int toRow, int toCol) {
         if (player == Board.ORANGE) {
             return toRow <= fromRow && toCol >= fromCol;
         }
@@ -159,8 +158,7 @@ public class GameState {
     }
 
     // рекурсивная проверка последовательности прыжков
-    private boolean canJump(int r, int c, int tr, int tc,
-                            boolean[][] visited) {
+    private boolean canJump(int r, int c, int tr, int tc, boolean[][] visited) {
         int[][] dirs;
 
         // разрешенные направления прыжков для текущего игрока
@@ -224,10 +222,7 @@ public class GameState {
 
     // получение массива всех допустимых ходов текущего игрока
     public Move[] getLegalMoves() {
-        Move[] moves = new Move[
-                board.getRows() * board.getCols()
-                        * board.getRows() * board.getCols()
-        ];
+        Move[] moves = new Move[board.getRows() * board.getCols() * board.getRows() * board.getCols()];
 
         int count = 0;
 
@@ -247,10 +242,7 @@ public class GameState {
                 // перебор возможных клеток назначения
                 for (int r2 = 0; r2 < board.getRows(); r2++) {
                     for (int c2 = 0; c2 < board.getCols(); c2++) {
-                        Move move = new Move(
-                                new Position(r1, c1),
-                                new Position(r2, c2)
-                        );
+                        Move move = new Move(new Position(r1, c1), new Position(r2, c2));
 
                         // добавление только допустимых ходов
                         if (isMoveValid(move)) {
@@ -298,12 +290,10 @@ public class GameState {
 
                 // расчет расстояния оранжевой шашки до цели
                 if (piece == Board.ORANGE) {
-                    distance = Math.max(0, r - 2)
-                            + Math.max(0, 5 - c);
+                    distance = Math.max(0, r - 2) + Math.max(0, 5 - c);
                 } else {
                     // расчет расстояния синей шашки до цели
-                    distance = Math.max(0, 5 - r)
-                            + Math.max(0, c - 2);
+                    distance = Math.max(0, 5 - r) + Math.max(0, c - 2);
                 }
 
                 int score = -distance * 10;
@@ -352,27 +342,30 @@ public class GameState {
         // проверка достижения противоположного дома
         if (allPiecesInOpponentHome(justMoved)) {
             winner = justMoved;
-        } else if (justMoved == Board.ORANGE
-                && orangeMoves >= MAX_MOVES
-                && hasPiecesInHome(Board.ORANGE)) {
+        } else if (justMoved == Board.ORANGE && orangeMoves >= MAX_MOVES && hasPiecesInHome(Board.ORANGE)) {
             winner = Board.BLUE;
-        } else if (justMoved == Board.BLUE
-                && blueMoves >= MAX_MOVES
-                && hasPiecesInHome(Board.BLUE)) {
+        } else if (justMoved == Board.BLUE && blueMoves >= MAX_MOVES && hasPiecesInHome(Board.BLUE)) {
             winner = Board.ORANGE;
         }
 
         // передача хода другому игроку
-        currentPlayer = (currentPlayer == Board.ORANGE)
-                ? Board.BLUE : Board.ORANGE;
+        currentPlayer = (currentPlayer == Board.ORANGE) ? Board.BLUE : Board.ORANGE;
+        
+        // проверка наличия ходов у следующего игрока
+        if (winner == Board.EMPTY) {
+            Move[] nextMoves = getLegalMoves();
+
+            if (nextMoves.length == 0) {
+                winner = justMoved;
+            }
+        }
     }
 
     // проверка нахождения всех шашек игрока в доме противника
     private boolean allPiecesInOpponentHome(int player) {
         for (int r = 0; r < board.getRows(); r++) {
             for (int c = 0; c < board.getCols(); c++) {
-                if (board.get(r, c) == player
-                        && !isOpponentHome(player, r, c)) {
+                if (board.get(r, c) == player && !isOpponentHome(player, r, c)) {
                     return false;
                 }
             }
