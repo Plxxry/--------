@@ -46,8 +46,7 @@ public class ComputerPlayer {
     }
 
     // алгоритм minimax с альфа-бета-отсечением
-    private int minimax(GameState game, int depth,
-                        int alpha, int beta) {
+    private int minimax(GameState game, int depth, int alpha, int beta) {
 
         // завершение поиска при достижении глубины или конца игры
         if (depth == 0 || game.isGameOver()) {
