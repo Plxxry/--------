@@ -1,3 +1,5 @@
+// Конструктор доски, методы доступа к клеткам, проверка границ, отрисовка доски
+
 public class Board {
     public static final int EMPTY = 0;
     public static final int ORANGE = 1;
@@ -57,4 +59,17 @@ public class Board {
         if (value == BLUE) return 'X';
         return '.';
     }
+
+    public Board copy() {
+        Board newBoard = new Board(rows, cols);
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                newBoard.set(r, c, cells[r][c]);
+            }
+        }
+
+        return newBoard;
+    }
+
 }

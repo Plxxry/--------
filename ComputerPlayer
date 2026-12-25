@@ -1,0 +1,110 @@
+public class ComputerPlayer {
+
+    private final int player;
+    private final int opponent;
+
+    public ComputerPlayer(int player) {
+        this.player = player;
+
+        this.opponent = (player == Board.ORANGE)
+                ? Board.BLUE : Board.ORANGE;
+    }
+
+    // Выбор лучшего хода компьютера.
+    public Move chooseMove(GameState game) {
+
+        Move[] legalMoves = game.getLegalMoves();
+
+        if (legalMoves.length == 0) {
+            return null;
+        }
+
+        Move bestMove = null;
+        int bestScore = Integer.MIN_VALUE;
+
+        int alpha = Integer.MIN_VALUE;
+        int beta = Integer.MAX_VALUE;
+
+        for (int i = 0; i < legalMoves.length; i++) {
+
+            GameState newGame = game.copy();
+            newGame.makeMove(legalMoves[i]);
+
+            int score = minimax(newGame, 3, alpha, beta);
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestMove = legalMoves[i];
+            }
+
+            if (bestScore > alpha) {
+                alpha = bestScore;
+            }
+        }
+
+        return bestMove;
+    }
+
+    // Алгоритм MiniMax с альфа-бета-отсечением.
+    private int minimax(GameState game, int depth,
+                        int alpha, int beta) {
+
+        if (depth == 0 || game.isGameOver()) {
+            return game.evaluate(player);
+        }
+
+        Move[] legalMoves = game.getLegalMoves();
+
+        if (legalMoves.length == 0) {
+            return game.evaluate(player);
+        }
+
+        // Определяем, максимизируем или минимизируем оценку.
+        boolean maximizing = game.getCurrentPlayer() == player;
+
+        if (maximizing) {
+
+            int maxEval = Integer.MIN_VALUE;
+
+            for (int i = 0; i < legalMoves.length; i++) {
+
+                GameState newGame = game.copy();
+                newGame.makeMove(legalMoves[i]);
+
+                int eval = minimax(newGame, depth - 1, alpha, beta);
+
+                maxEval = Math.max(maxEval, eval);
+                alpha = Math.max(alpha, eval);
+
+                // Альфа-бета-отсечение.
+                if (beta <= alpha) {
+                    break;
+                }
+            }
+
+            return maxEval;
+
+        } else {
+
+            int minEval = Integer.MAX_VALUE;
+
+            for (int i = 0; i < legalMoves.length; i++) {
+
+                GameState newGame = game.copy();
+                newGame.makeMove(legalMoves[i]);
+
+                int eval = minimax(newGame, depth - 1, alpha, beta);
+
+                minEval = Math.min(minEval, eval);
+                beta = Math.min(beta, eval);
+
+                // Альфа-бета-отсечение.
+                if (beta <= alpha) {
+                    break;
+                }
+            }
+
+            return minEval;
+        }
+    }
+}

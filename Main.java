@@ -1,12 +1,21 @@
+import javax.swing.SwingUtilities;
+
 public class Main {
     public static void main(String[] args) {
+        SwingUtilities.invokeLater(new Runnable() { // очередность отрисовки
+            @Override
+            public void run() {
+                new GameFrame(); // создаем окно игры
+            }
+        });
         GameState game = new GameState(8, 8);
-        game.print();
 
-        Move move = new Move(new Position(5, 0), new Position(4, 0));
-        System.out.println("Выполняем ход: " + move);
+    Move[] moves = game.getLegalMoves();
 
-        game.applyMove(move);
-        game.print();
+        System.out.println("Доступные ходы: " + moves.length);
+
+        for (int i = 0; i < moves.length; i++) {
+            System.out.println(moves[i]);
+        }
     }
 }

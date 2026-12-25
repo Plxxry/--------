@@ -1,3 +1,5 @@
+// Логика хода: хранение начальной и конечной позиции, конструктор и метод toString для отображения хода
+
 public class Move {
     public final Position from;
     public final Position to;
