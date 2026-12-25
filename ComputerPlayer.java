@@ -1,18 +1,16 @@
+
 public class ComputerPlayer {
 
+    // цвет шашек, которыми управляет компьютер
     private final int player;
-    private final int opponent;
 
+    // создание компьютерного игрока
     public ComputerPlayer(int player) {
         this.player = player;
-
-        this.opponent = (player == Board.ORANGE)
-                ? Board.BLUE : Board.ORANGE;
     }
 
-    // Выбор лучшего хода компьютера.
+    // выбор наиболее выгодного хода
     public Move chooseMove(GameState game) {
-
         Move[] legalMoves = game.getLegalMoves();
 
         if (legalMoves.length == 0) {
@@ -22,16 +20,18 @@ public class ComputerPlayer {
         Move bestMove = null;
         int bestScore = Integer.MIN_VALUE;
 
+        // начальные значения для альфа-бета-отсечения
         int alpha = Integer.MIN_VALUE;
         int beta = Integer.MAX_VALUE;
 
+        // проверка всех доступных ходов
         for (int i = 0; i < legalMoves.length; i++) {
-
             GameState newGame = game.copy();
             newGame.makeMove(legalMoves[i]);
 
             int score = minimax(newGame, 3, alpha, beta);
 
+            // сохранение хода с наилучшей оценкой
             if (score > bestScore) {
                 bestScore = score;
                 bestMove = legalMoves[i];
@@ -45,10 +45,11 @@ public class ComputerPlayer {
         return bestMove;
     }
 
-    // Алгоритм MiniMax с альфа-бета-отсечением.
+    // алгоритм minimax с альфа-бета-отсечением
     private int minimax(GameState game, int depth,
                         int alpha, int beta) {
 
+        // завершение поиска при достижении глубины или конца игры
         if (depth == 0 || game.isGameOver()) {
             return game.evaluate(player);
         }
@@ -59,15 +60,14 @@ public class ComputerPlayer {
             return game.evaluate(player);
         }
 
-        // Определяем, максимизируем или минимизируем оценку.
+        // определение стороны, которая выбирает лучший результат
         boolean maximizing = game.getCurrentPlayer() == player;
 
         if (maximizing) {
-
             int maxEval = Integer.MIN_VALUE;
 
+            // поиск максимальной оценки для компьютера
             for (int i = 0; i < legalMoves.length; i++) {
-
                 GameState newGame = game.copy();
                 newGame.makeMove(legalMoves[i]);
 
@@ -76,7 +76,7 @@ public class ComputerPlayer {
                 maxEval = Math.max(maxEval, eval);
                 alpha = Math.max(alpha, eval);
 
-                // Альфа-бета-отсечение.
+                // прекращение поиска бесперспективных вариантов
                 if (beta <= alpha) {
                     break;
                 }
@@ -85,11 +85,10 @@ public class ComputerPlayer {
             return maxEval;
 
         } else {
-
             int minEval = Integer.MAX_VALUE;
 
+            // поиск минимальной оценки для противника
             for (int i = 0; i < legalMoves.length; i++) {
-
                 GameState newGame = game.copy();
                 newGame.makeMove(legalMoves[i]);
 
@@ -98,7 +97,7 @@ public class ComputerPlayer {
                 minEval = Math.min(minEval, eval);
                 beta = Math.min(beta, eval);
 
-                // Альфа-бета-отсечение.
+                // прекращение поиска бесперспективных вариантов
                 if (beta <= alpha) {
                     break;
                 }
